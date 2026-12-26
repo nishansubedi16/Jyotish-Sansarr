@@ -1,0 +1,319 @@
+/* ==========================================
+   NAVBAR  (all pages: logo, menu links, language, cart, profile popup)
+   ========================================== */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 5vw;
+  position: absolute;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 3;
+  /* A solid bar with a thin line and soft shadow, so the header is clearly separate from the page below */
+  background: rgba(255, 248, 238, 0.96);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(140, 28, 19, 0.08);
+}
+
+/* Site name on the left */
+.nav-logo {
+  font: 700 26px "Cormorant Garamond", serif;
+  color: var(--ind);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* The small round logo on the left of the site name */
+.logo-mark {
+  flex-shrink: 0;
+}
+
+/* Main menu links (Home, Consultation, Books, Patro) */
+.nav-links {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 15px;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: var(--ind);
+}
+
+.nav-links a.is-active {
+  color: var(--ind);
+  border-color: var(--gold);
+  font-weight: 600;
+}
+
+/* Right side: language switch and Login button */
+.nav-right,
+.nav-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.popup-wrap {
+  position: relative;
+}
+
+/* Round-cornered square buttons for the bell and cart */
+.icon-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ind);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.icon-button:hover {
+  border-color: var(--ind);
+}
+
+/* Profile pill (avatar + name) */
+.account-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 4px 12px 4px 4px;
+  cursor: pointer;
+  color: var(--ink);
+  font: 500 15px var(--fb);
+}
+
+.account-button {
+  height: 40px;
+  box-sizing: border-box;
+}
+
+.account-button:hover {
+  border-color: var(--ind);
+}
+
+.icon-button:focus-visible,
+.account-button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.account-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ind);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+/* Small menu that opens under the bell, cart and profile */
+.popup {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  min-width: 220px;
+  box-shadow: 0 12px 32px rgba(58, 20, 16, 0.18);
+  z-index: 30;
+  text-align: left;
+}
+
+.popup.is-active {
+  display: block;
+}
+
+.popup-wide {
+  width: 290px;
+}
+
+.popup-empty {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 6px 4px;
+  white-space: nowrap;
+}
+
+.popup b {
+  font-size: 17px;
+}
+
+.popup-email {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 10px;
+  word-break: break-all;
+}
+
+/* "Go Premium" button inside the profile menu.
+   NOTE: .btn (in SHARED PARTS, further down) overrides most of these styles, so today it looks outlined like other buttons.
+   To get the red-orange gradient look, move this rule below the .btn rules */
+.premium-button {
+  width: 100%;
+  border: 0;
+  background: linear-gradient(90deg, var(--ind), #b5472a);
+  color: #fff;
+  border-radius: 999px;
+  padding: 9px;
+}
+
+/* Small "Premium" tag next to the name in the profile menu (shown for Premium members) */
+.premium-badge {
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ind), #b5472a);
+  color: #fff;
+  font: 600 12px var(--fb);
+  vertical-align: middle;
+}
+
+/* 2x2 shortcut tiles (Kundalis, Consults, Poojas, Orders) */
+.account-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.account-tile {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 10px 4px;
+  cursor: pointer;
+  color: var(--ink);
+  font: 500 14px var(--fb);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.account-tile i,
+.account-row i {
+  font-style: normal;
+  font-size: 18px;
+}
+
+.account-tile:hover,
+.account-row:hover {
+  border-color: var(--ind);
+  background: #fbe9d0;
+}
+
+.account-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 9px 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--ink);
+  font: 500 15px var(--fb);
+  text-align: left;
+}
+
+.account-label {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 10px 0 6px;
+}
+
+/* Language and currency switches inside the profile menu */
+.segmented {
+  display: flex;
+  gap: 6px;
+}
+
+.segmented button {
+  flex: 1;
+  padding: 7px 4px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+  color: var(--ink);
+  font: 500 14px var(--fb);
+}
+
+.segmented button.is-active {
+  background: var(--ind);
+  border-color: var(--ind);
+  color: #fff;
+}
+
+.divider {
+  border-top: 1px solid var(--line);
+  margin: 10px 0;
+}
+
+/* EN / नेपाली switch (only shown before login) */
+.language-toggle {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.language-toggle button {
+  border: 0;
+  background: none;
+  padding: 5px 12px;
+  font: 500 14px var(--fb);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.language-toggle button.is-active {
+  background: var(--ind);
+  color: #fff;
+}
+
+
+/* Cart icon is a link now, with a small number for items inside */
+a.icon-button {
+  position: relative;
+  text-decoration: none;
+}
+
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--ind);
+  color: #fff;
+  font: 600 11px/18px var(--fb);
+  text-align: center;
+}

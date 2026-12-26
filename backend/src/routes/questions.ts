@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { protect } from "../middleware/auth.js";
+import { requireRole } from "../middleware/roles.js";
+import { answerQuestion, claimQuestion, createQuestion, incomingQuestions, myQuestions, typingQuestion } from "../controllers/questionController.js";
+const r=Router();
+r.use(protect);
+r.post("/",requireRole("user"),createQuestion);
+r.get("/mine",requireRole("user"),myQuestions);
+r.get("/incoming",requireRole("astrologer"),incomingQuestions);
+r.post("/:id/claim",requireRole("astrologer"),claimQuestion);
+r.post("/:id/typing",requireRole("astrologer"),typingQuestion);
+r.post("/:id/answer",requireRole("astrologer"),answerQuestion);
+export default r;

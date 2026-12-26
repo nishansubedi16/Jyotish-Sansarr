@@ -1,0 +1,126 @@
+/* ==========================================
+   FOOTER  (all pages)
+   ========================================== */
+
+/* Footer box */
+.site-footer {
+  text-align: left;
+  font-size: 16px;
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  background: var(--warm);
+  padding: 36px 5vw 16px;
+}
+
+/* 5 columns: about, Services, Tools, Company, Contact */
+.footer-columns {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr 1.2fr;
+  gap: 28px;
+}
+
+.footer-logo {
+  font: 700 26px "Cormorant Garamond", serif;
+  color: var(--ind);
+}
+
+.site-footer h4 {
+  margin: 0 0 12px;
+  font: 700 14px var(--fb);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.site-footer p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.footer-link {
+  display: block;
+  background: none;
+  border: 0;
+  padding: 5px 0;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.footer-link:hover {
+  color: var(--ind);
+}
+
+/* Small trust points under the about text */
+.footer-trust {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer-trust li::before {
+  content: "✓";
+  color: var(--ind);
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+/* Address, phone, email */
+.footer-contact {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.footer-contact span {
+  display: block;
+}
+
+/* Bottom line: copyright on the left, astrologer login on the right */
+.footer-bottom {
+  max-width: 1200px;
+  margin: 24px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer-link.inline {
+  display: inline;
+  padding: 0;
+  color: var(--ind);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+/* Tablet: 3 columns. Phone: 1 column */
+@media (max-width: 1000px) {
+  .footer-columns {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 36px 5vw;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+

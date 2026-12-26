@@ -1,0 +1,4 @@
+export type Role = "admin" | "astrologer" | "user";
+export interface AuthUser { id:number; name:string; email:string; role:Role; isVerified?:boolean; astrologerStatus?:"pending"|"approved"|"rejected"|null; createdAt?:string; profilePhoto?:string|null; mobileNumber?:string|null; yearsExperience?:number|null; expertise?:string|null; languages?:string|null; biography?:string|null; consultationFee?:number|null; availability?:string|null; rejectionReason?:string|null }
+export interface Appointment { _id:string; userId:number; userName?:string; userEmail?:string; astrologerId?:number|null; astrologerName?:string|null; type:"text"|"video"; date:string; slot:string; note:string; status:"pending"|"confirmed"|"cancelled"|"completed"|"rejected"; createdAt:string }
+export interface DashboardSummary { users:number; astrologers:number; pendingAppointments:number; appointments:number }

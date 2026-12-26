@@ -1,0 +1,110 @@
+/* ==========================================
+   SHARED PARTS  (buttons, forms, small helpers used on many pages)
+   ========================================== */
+
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ind);
+  text-decoration: underline;
+  cursor: pointer;
+  font: 500 14px var(--fb);
+}
+
+/* Buttons: .btn is the outlined style, .btn-primary is the filled orange one */
+.btn {
+  padding: 11px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--ind);
+  font: 500 15px var(--fb);
+  cursor: pointer;
+  background: none;
+  color: var(--ind);
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: var(--ind);
+  color: #fff;
+}
+
+.btn.btn-primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #3a1410;
+  font-weight: 600;
+}
+
+.btn.btn-primary:hover {
+  filter: brightness(1.06);
+  color: #3a1410;
+}
+
+/* Year / month / day drop-downs */
+.date-picker {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  gap: 8px;
+}
+
+/* Green-gold message shown after a form succeeds (hidden until then) */
+.success-message {
+  display: none;
+  margin-top: 12px;
+  color: var(--gold-d);
+  font-weight: 500;
+}
+
+/* Row that holds the form buttons */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+/* One step of the form (only the active one shows) */
+.form-step {
+  display: none;
+}
+
+.form-step.is-active {
+  display: block;
+}
+
+/* Small grey help text under forms */
+.form-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.button-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.detail-subtitle {
+  color: var(--muted);
+  margin: 2px 0 10px;
+  font-size: 15px;
+}
+
+
+/* Success text shown once a form has worked */
+.success-message.is-active {
+  display: block;
+}
+
+/* Anything you want centered inside a page that has no section wrapper */
+.page-narrow {
+  max-width: 760px;
+  margin: 0 auto;
+}

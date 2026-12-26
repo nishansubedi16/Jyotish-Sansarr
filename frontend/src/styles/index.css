@@ -1,0 +1,28 @@
+/* Order matters: later files can override earlier ones.
+   File name tells you which part of the site it styles. */
+
+/* Whole site */
+@import './site-colors-fonts.css';       /* colours, fonts, reset */
+@import './buttons-forms-helpers.css';   /* buttons, forms, small helpers used everywhere */
+
+/* Parts that appear on every page */
+@import './navbar.css';               /* top header + account menu + cart icon */
+@import './footer.css';               /* bottom footer */
+@import './modals-popups.css';        /* login / ask / appointment / donate pop-ups */
+
+/* Pages */
+@import './home-page.css';            /* Home: hero, zodiac dial, astrologers, books preview, donation */
+@import './kundali-page.css';         /* Kundali form + result */
+@import './patro-page.css';           /* Nepali calendar */
+@import './premium-page.css';
+@import './about-page.css';          /* About us */
+@import './contact-page.css';        /* Contact us */
+@import './privacy-policy-page.css'; /* Privacy policy */         /* Premium plans */
+@import './consultation-page.css';   /* Consultation: all astrologers */
+@import './books-page.css';           /* Books shop */
+@import './cart-orders-pages.css';    /* Cart + My Orders */
+@import './saved-kundalis-page.css';  /* Saved Kundalis list */
+@import './dashboard-page.css';       /* Dashboard after login */
+
+/* Must stay last */
+@import './responsive-tablet-phone.css';

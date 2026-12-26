@@ -1,0 +1,199 @@
+/* ==========================================
+   RESPONSIVE  (tablet and phone layouts, grouped by page)
+   ========================================== */
+
+/* TABLET  (900px and below) */
+@media (max-width: 900px) {
+  /* Navbar */
+  nav {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    gap: 18px;
+  }
+
+  /* Patro and Kundali pages */
+  #patro-page {
+    padding-top: 150px;
+  }
+  #kundali-page {
+    padding-top: 150px;
+  }
+
+  /* Home Page: Hero */
+  .slider-arrow {
+    top: 290px;
+    width: 36px;
+    height: 36px;
+  }
+  .slider-arrow.arrow-left {
+    left: 6px;
+  }
+  .slider-arrow.arrow-right {
+    right: 6px;
+  }
+  .hero-layout {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .slide {
+    align-items: center;
+    text-align: center;
+  }
+  .hero-layout .slide h1,
+  .hero-layout .slide-heading {
+    margin: 0 auto;
+  }
+  .hero-layout .hero-lead {
+    margin: 8px auto 14px;
+  }
+  .hero-buttons {
+    justify-content: center;
+  }
+  .hero-layout .slider-dots {
+    justify-content: center;
+  }
+  .hero {
+    padding-top: 150px;
+  }
+
+  /* Kundali Page */
+  .kundali-layout {
+    grid-template-columns: 1fr;
+  }
+  .mini-calendar {
+    max-width: 340px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Patro Page */
+  .patro-layout {
+    grid-template-columns: 1fr;
+  }
+  .patro-day-detail {
+    position: static;
+  }
+
+  /* Saved Kundalis Page */
+  #saved-kundalis-page {
+    padding-top: 150px;
+  }
+
+  /* Premium Page */
+  #premium-page {
+    padding-top: 150px;
+  }
+  .premium-plans {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    margin: 0 auto;
+    gap: 26px;
+  }
+  .benefit-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Dashboard Page */
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  #dashboard-page {
+    padding-top: 140px;
+  }
+}
+
+/* 860px and below */
+@media (max-width: 860px) {
+  /* Home Page: Zodiac Dial */
+  .zodiac-dial {
+    max-width: 340px;
+  }
+
+  /* Home Page: Astrologers */
+  .astrologer-card {
+    grid-template-columns: 1fr;
+  }
+  .astrologer-photo {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+
+  /* Home Page: Books */
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer */
+  .footer-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 820px and below */
+@media (max-width: 820px) {
+  /* Premium Page */
+  .benefit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Home Page: Why Choose Us */
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* PHONE  (600px and below) */
+@media (max-width: 600px) {
+  /* Navbar */
+  #an {
+    display: none;
+  }
+  .account-button {
+    padding-right: 8px;
+  }
+
+  /* Patro Page */
+  .patro-day {
+    min-height: 54px;
+  }
+  .patro-day .patro-day-tithi {
+    display: none;
+  }
+  .patro-day .patro-day-bs {
+    font-size: 17px;
+  }
+  .patro-nav b {
+    min-width: 120px;
+    font-size: 20px;
+  }
+}
+
+/* USERS WHO TURN OFF ANIMATION */
+@media (prefers-reduced-motion: reduce) {
+  /* Global Base */
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Home Page: Hero */
+  .slider-track {
+    transition: none;
+  }
+  .hero-stars {
+    animation: none;
+  }
+
+  /* Home Page: Zodiac Dial */
+  .zodiac-ring {
+    animation: none;
+  }
+  .zodiac-center {
+    animation: none;
+  }
+}
+

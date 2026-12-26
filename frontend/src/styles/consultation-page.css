@@ -1,0 +1,448 @@
+/* ==========================================
+   CONSULTATION PAGE  (/consultation, all astrologers + the Ask box at the bottom)
+   The astrologer cards are styled in home-page.css (.astrologer-card ...)
+   ========================================== */
+
+#consultation-page {
+  max-width: 1200px;     /* wider than other pages so 3 cards fit in a row */
+  padding: 110px 5vw 56px;
+  min-height: 70vh;
+}
+
+/* Astrologers side by side: 3 in a row (9 astrologers = 3 rows of 3) */
+.consultation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 20px;
+  row-gap: 0;
+}
+
+/* Each card stands upright and uses 6 shared rows of the grid (photo, name, role,
+   description, chips, button). Because the rows are shared, every card in the same
+   row lines up exactly: same heights, chips and View buttons at the same level. */
+.consultation-grid .astrologer-card {
+  grid-template-columns: 1fr;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-items: start;
+  margin-bottom: 20px;
+  padding: 18px;
+}
+
+/* Let the text parts sit directly in the card's rows */
+.consultation-grid .astrologer-details {
+  display: contents;
+}
+
+.consultation-grid .astrologer-photo {
+  aspect-ratio: 16 / 10;
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+
+.consultation-grid .astrologer-details h3 {
+  font-size: 24px;
+  margin: 0 0 2px;
+}
+
+.consultation-grid .astrologer-details .card-meta {
+  margin: 0;
+}
+
+.consultation-grid .astrologer-details p {
+  margin: 8px 0 12px;
+}
+
+.consultation-grid .chip-list {
+  align-content: start;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+/* Slightly smaller tags so the three tags of most cards fit on one line */
+.consultation-grid .chip {
+  padding: 2px 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Keep View and Book Now together on one row at the bottom of each card. */
+.consultation-grid .astrologer-card-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  align-self: end;
+  width: 100%;
+}
+
+.consultation-grid .astrologer-card-actions .astrologer-view,
+.consultation-grid .astrologer-card-actions .astrologer-book {
+  flex: 1;
+  min-width: 0;
+  max-width: 150px;
+  margin: 0;
+  padding: 11px 14px;
+  text-align: center;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.consultation-grid .astrologer-card-actions .astrologer-view {
+  background: #fff;
+  color: var(--ind);
+  border: 1px solid var(--ind);
+}
+
+.consultation-grid .astrologer-card-actions .astrologer-view:hover,
+.consultation-grid .astrologer-card-actions .astrologer-book:hover {
+  background: #a82419;
+  border-color: #a82419;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.consultation-grid .astrologer-card-actions .astrologer-book {
+  background: #fff;
+  color: var(--ind);
+  border: 1px solid var(--ind);
+}
+
+/* Tablet: 2 in a row. Phone: 1 in a row */
+@media (max-width: 1000px) {
+  .consultation-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .consultation-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* "Ask the astrologer / Your question" box at the end of the page */
+.consultation-ask-box {
+  margin: 36px 0 0;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(140, 28, 19, 0.08);
+}
+
+.consultation-ask-box h3 {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+  #consultation-page {
+    padding-top: 165px;
+  }
+}
+
+/* "View" button at the bottom of each astrologer card */
+.astrologer-view {
+  display: inline-block;
+  margin-top: 14px;
+  text-decoration: none;
+}
+
+/* ==========================================
+   ASTROLOGER DETAIL PAGE  (/consultation/astrologer-name-2)
+   ========================================== */
+
+#astrologer-detail-page {
+  max-width: 900px;
+  padding: 110px 5vw 56px;
+  min-height: 70vh;
+}
+
+.detail-back {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--ind);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.detail-card {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  align-items: start;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 6px 20px rgba(140, 28, 19, 0.08);
+}
+
+.detail-photo {
+  aspect-ratio: 1;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, var(--bg2), var(--warm));
+  display: grid;
+  place-items: center;
+  font-size: 84px;
+}
+
+.detail-info h2 {
+  font-size: 34px;
+  margin: 8px 0 2px;
+}
+
+.verified-badge {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: var(--warm);
+  color: var(--gold-d);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.detail-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.detail-stat {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.detail-stat strong {
+  display: block;
+  font-size: 20px;
+  color: var(--ind);
+}
+
+.detail-stat span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.detail-speaks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* About / Reviews tabs */
+.detail-tabs {
+  display: flex;
+  gap: 24px;
+  margin: 28px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-tabs button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 8px 4px;
+  color: var(--muted);
+  font: 500 16px var(--fb);
+  cursor: pointer;
+}
+
+.detail-tabs button.is-active {
+  color: var(--ind);
+  border-bottom-color: var(--ind);
+}
+
+.detail-panel {
+  padding-top: 18px;
+}
+
+.detail-panel p {
+  margin: 0 0 14px;
+}
+
+.detail-sample-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.review {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.review-stars {
+  color: var(--gold);
+}
+
+.review p {
+  margin: 6px 0 0;
+}
+
+@media (max-width: 700px) {
+  .detail-card {
+    grid-template-columns: 1fr;
+  }
+  .detail-photo {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 600px) {
+  #astrologer-detail-page {
+    padding-top: 165px;
+  }
+}
+
+/* Fixed image frame: astrologer uploads never change card or page dimensions. */
+.consultation-grid .astrologer-photo { width:100%; height:auto; aspect-ratio:16 / 10; overflow:hidden; border-radius:14px; }
+.consultation-grid .astrologer-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+
+
+/* Consistent astrologer photo dimensions across consultation cards and profile pages. */
+.consultation-grid .astrologer-photo {
+  width: 100%;
+  height: 190px;
+  aspect-ratio: auto;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f7eee5;
+}
+.consultation-grid .astrologer-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* The full astrologer profile uses a bounded portrait frame, never the source image's dimensions. */
+.astrologer-detail-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(140, 28, 19, .07);
+}
+.astrologer-detail-photo-wrap { min-width: 0; width: 100%; }
+.astrologer-detail-photo {
+  width: 100%;
+  height: 340px;
+  max-height: 340px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--bg2), var(--warm));
+}
+.astrologer-detail-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.astrologer-detail-content { min-width: 0; }
+.profile-photo-caption { margin-top: 10px; color: var(--muted); font-size: 12px; text-align: center; }
+@media (max-width: 760px) {
+  .astrologer-detail-card { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 22px; }
+  .astrologer-detail-photo-wrap { max-width: 280px; margin: 0 auto; }
+  .astrologer-detail-photo { height: 300px; max-height: 300px; }
+}
+@media (max-width: 440px) {
+  .consultation-grid .astrologer-photo { height: 210px; }
+  .astrologer-detail-photo-wrap { max-width: 100%; }
+  .astrologer-detail-photo { height: 280px; max-height: 280px; }
+}
+
+
+/* FINAL PHOTO FRAME RULE
+   Use the exact same fixed-height image slot on consultation cards and the
+   astrologer detail page. Uploaded image dimensions must never change layout. */
+.consultation-grid .astrologer-photo,
+.astrologer-detail-photo {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 190px !important;
+  min-height: 190px !important;
+  max-height: 190px !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+  flex: 0 0 190px;
+  border-radius: 14px;
+  background: #f7eee5;
+}
+
+.consultation-grid .astrologer-photo img,
+.astrologer-detail-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center;
+}
+
+.astrologer-detail-photo-wrap {
+  width: 100%;
+  min-width: 0;
+  max-width: 300px;
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .astrologer-detail-photo-wrap {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .consultation-grid .astrologer-photo,
+  .astrologer-detail-photo {
+    height: 190px !important;
+    min-height: 190px !important;
+    max-height: 190px !important;
+    flex-basis: 190px;
+  }
+}
+
+/* Passport portrait frame: consistent 7:9 profile photos on consultation cards. */
+.consultation-grid .astrologer-photo { height: 220px; aspect-ratio: 7 / 9; max-width: 100%; margin-inline: auto; }
+.consultation-grid .astrologer-photo img { object-fit: cover; object-position: center 35%; }

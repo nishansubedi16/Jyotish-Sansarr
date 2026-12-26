@@ -1,0 +1,562 @@
+/* ==========================================
+   HOME PAGE: HERO  (top banner with the 3 sliding messages)
+   ========================================== */
+
+/* Hero background */
+.hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 110px 5vw 56px;
+  background: radial-gradient(ellipse at 50% 0%, var(--bg2) 0%, var(--warm) 60%, var(--bg) 100%);
+}
+
+/* Twinkling dots in the background */
+.hero-stars {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(2px 2px at 20px 30px, var(--gold), transparent), radial-gradient(1.5px 1.5px at 90px 80px, var(--ind), transparent), radial-gradient(2px 2px at 160px 120px, var(--gold), transparent);
+  background-size: 200px 160px;
+  animation: tw 4s ease-in-out infinite alternate;
+}
+
+/* Keeps hero content centered */
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 7vw, 64px);
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.hero-today {
+  color: var(--gold-d);
+  font-weight: 500;
+  margin: 10px 0 0;
+}
+
+.hero p.hero-lead {
+  color: var(--muted);
+  font-size: 18px;
+  margin: 8px auto 14px;
+  max-width: 560px;
+}
+
+/* Sliding messages */
+.slider {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+/* The strip that moves left and right */
+.slider-track {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+/* One slide */
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  justify-content: center;
+  min-height: 320px;
+  padding: 0 4px;
+}
+
+.slide-heading {
+  font-size: clamp(32px, 6vw, 54px);
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Dots under the slider */
+.slider-dots {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.slider-dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(140, 28, 19, 0.25);
+  cursor: pointer;
+  transition: width 0.3s;
+}
+
+.slider-dots button.is-active {
+  background: var(--ind);
+  width: 26px;
+}
+
+/* Previous / next arrows */
+.slider-arrow {
+  position: absolute;
+  top: 300px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ind);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: 0.2s;
+}
+
+.slider-arrow:hover {
+  background: var(--ind);
+  color: #fff;
+  border-color: var(--ind);
+}
+
+.slider-arrow.arrow-left {
+  left: 16px;
+}
+
+.slider-arrow.arrow-right {
+  right: 16px;
+}
+
+/* Two columns: slider on the left, zodiac dial on the right */
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 28px;
+  align-items: center;
+  text-align: left;
+}
+
+.hero-content {
+  min-width: 0;
+}
+
+.hero-layout .slide h1,
+.hero-layout .slide-heading {
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 0;
+}
+
+.hero-layout .hero-lead {
+  margin: 8px 0 14px;
+}
+
+/* Buttons inside a slide */
+.hero-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero-layout .slider-dots {
+  justify-content: flex-start;
+}
+
+/* Animation: tw */
+@keyframes tw {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+
+/* ==========================================
+   HOME PAGE: ZODIAC DIAL  (the circle of 12 signs next to the hero)
+   ========================================== */
+
+/* The whole circle */
+.zodiac-dial {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+/* Spinning dashed ring */
+.zodiac-ring,
+.zodiac-ring-inner {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.zodiac-ring {
+  inset: 4%;
+  border: 1.5px dashed rgba(140, 28, 19, 0.35);
+  animation: spin 90s linear infinite;
+}
+
+.zodiac-ring-inner {
+  inset: 24%;
+  border: 1px solid rgba(140, 28, 19, 0.2);
+}
+
+/* Glowing orange center button */
+.zodiac-center {
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd28a, var(--gold) 70%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  box-shadow: 0 0 0 8px rgba(242, 157, 56, 0.18), 0 10px 28px rgba(140, 28, 19, 0.25);
+  animation: glow 3.5s ease-in-out infinite alternate;
+}
+
+.zodiac-sun {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.zodiac-center b {
+  font-size: 12px;
+  line-height: 1.25;
+  padding: 0 8px;
+  font-weight: 600;
+}
+
+/* One round sign button around the circle */
+.zodiac-sign {
+  position: absolute;
+  width: 17%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  font: 500 10px/1.1 var(--fb);
+  box-shadow: 0 4px 10px rgba(140, 28, 19, 0.1);
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.zodiac-sign b {
+  font-size: 22px;
+  color: var(--ind);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.zodiac-sign:hover,
+.zodiac-sign:focus-visible {
+  transform: translate(-50%, -50%) scale(1.15);
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 8px 18px rgba(140, 28, 19, 0.25);
+  z-index: 2;
+}
+
+.zodiac-sign:hover b,
+.zodiac-sign:focus-visible b {
+  color: var(--ink);
+}
+
+/* Animation: spin */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Animation: glow */
+@keyframes glow {
+  from {
+    box-shadow: 0 0 0 6px rgba(242, 157, 56, 0.15), 0 10px 28px rgba(140, 28, 19, 0.2);
+  }
+  to {
+    box-shadow: 0 0 0 14px rgba(242, 157, 56, 0.25), 0 10px 34px rgba(140, 28, 19, 0.3);
+  }
+}
+
+/* ==========================================
+   HOME PAGE: GAU MATA DONATION BANNER
+   ========================================== */
+
+#donation-section {
+  padding: 36px 5vw;
+}
+
+/* Cream box with the cow icon and donate link */
+.donation-banner {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: var(--warm);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 22px;
+}
+
+.donation-icon {
+  font-size: 38px;
+  line-height: 1;
+}
+
+.donation-banner h2 {
+  font-size: clamp(22px, 3.5vw, 30px);
+  margin: 0 0 4px;
+}
+
+.donation-banner p {
+  margin: 0 0 6px;
+  color: var(--muted);
+}
+
+.donation-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ind);
+  text-decoration: underline;
+  cursor: pointer;
+  font: 500 14px var(--fb);
+}
+
+/* ==========================================
+   HOME PAGE: ASTROLOGERS
+   ========================================== */
+
+#astrologers-section,
+#home-books-section {
+  padding-top: 40px;
+  padding-bottom: 20px;
+}
+
+.card-meta {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* One astrologer */
+.astrologer-card {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(140, 28, 19, 0.08);
+}
+
+/* Photo / icon square */
+.astrologer-photo {
+  aspect-ratio: 1;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, var(--bg2), var(--warm));
+  display: grid;
+  place-items: center;
+  font-size: 72px;
+}
+
+/* Name, experience and short text */
+.astrologer-details h3 {
+  font-size: 30px;
+  margin: 0 0 2px;
+}
+
+.astrologer-details p {
+  margin: 8px 0 10px;
+  color: var(--muted);
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Small rounded tags (Kundali reading, Remedies...) */
+.chip {
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 14px;
+}
+
+/* ==========================================
+   HOME PAGE: BOOKS
+   ========================================== */
+
+/* 3 books in a row */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+/* One book */
+.book-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 18px rgba(140, 28, 19, 0.08);
+}
+
+/* Cover area */
+.book-cover {
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, var(--bg2), var(--warm));
+  display: grid;
+  place-items: center;
+  font-size: 56px;
+}
+
+/* Title, author, text and price */
+.book-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.book-body h3 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.book-body p {
+  margin: 4px 0 8px;
+  color: var(--muted);
+  font-size: 15px;
+  flex: 1;
+}
+
+.book-price {
+  color: var(--ind);
+  font-size: 18px;
+}
+
+/* ==========================================
+   HOME PAGE: WHY CHOOSE US
+   ========================================== */
+
+/* 3 boxes in a row */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.why-grid div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.why-grid h3 {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.why-grid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+
+
+/* Uploaded astrologer photos stay inside a consistent card frame. */
+.astrologer-photo { width: 100%; overflow: hidden; }
+.astrologer-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+
+/* Refined landing-page sections below the Gau Mata message */
+.home-feature-section { max-width: 1240px; margin: 0 auto; padding: 58px 5vw 46px !important; }
+.home-section-heading { max-width: 690px; margin: 0 auto 28px; text-align: center; }
+.home-section-kicker { color: var(--gold-d); font-size: 10px; font-weight: 800; letter-spacing: .17em; }
+.home-section-heading h2 { margin: 8px 0 7px; color: var(--ind); font-size: clamp(28px,3vw,38px); }
+.home-section-heading .section-subtitle { margin: 0 auto; max-width: 580px; }
+.home-astrologer-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.home-astrologer-card { overflow:hidden; border:1px solid var(--line); border-radius:18px; background:var(--card); box-shadow:0 9px 28px rgba(76,39,25,.06); transition:transform .2s ease,box-shadow .2s ease; }
+.home-astrologer-card:hover { transform:translateY(-4px); box-shadow:0 14px 32px rgba(76,39,25,.11); }
+.home-astrologer-photo { height:190px; display:grid; place-items:center; overflow:hidden; background:linear-gradient(135deg,var(--bg2),var(--warm)); color:var(--gold-d); font-size:55px; }
+.home-astrologer-photo img { width:100%; height:100%; object-fit:cover; object-position:center 30%; }
+.home-astrologer-copy { padding:19px; }
+.home-verified { color:#8a6a36; font-size:9px; font-weight:800; letter-spacing:.11em; }
+.home-astrologer-copy h3 { margin:7px 0 2px; color:var(--ind); font-size:24px; }
+.home-astro-experience { margin:0 0 9px !important; color:var(--gold-d) !important; font-size:12px; font-weight:700; }
+.home-astrologer-copy > p:not(.home-astro-experience) { min-height:58px; margin:8px 0 13px; color:var(--muted); font-size:13px; line-height:1.65; }
+.home-astrologer-copy .chip { font-size:11px; }
+.home-text-link { display:inline-block; margin-top:15px; color:var(--ind); font-size:13px; font-weight:800; text-decoration:none; }
+.home-section-action { margin-top:25px; text-align:center; }
+.home-loading,.home-empty-state { padding:28px; text-align:center; color:var(--muted); }
+.home-empty-state { max-width:560px; margin:0 auto; border:1px solid var(--line); border-radius:18px; background:var(--card); }
+.home-empty-state > span { color:var(--gold-d); font-size:30px; }
+.home-empty-state h3 { margin:8px 0 5px; color:var(--ind); }
+.home-empty-state p { margin:0; font-size:13px; }
+#home-books-section, #home-books-section + section { max-width:1240px; margin:0 auto; padding:52px 5vw !important; }
+#home-books-section > h2, #home-books-section > .section-subtitle { text-align:center; }
+#home-books-section .book-grid { margin-top:25px; }
+#home-books-section .book-card, .why-grid div { transition:transform .2s ease,box-shadow .2s ease; }
+#home-books-section .book-card:hover, .why-grid div:hover { transform:translateY(-3px); box-shadow:0 12px 28px rgba(76,39,25,.1); }
+.why-grid div { padding:24px; box-shadow:0 7px 22px rgba(76,39,25,.045); }
+.why-grid h3 { color:var(--ind); }
+@media(max-width:850px) { .home-astrologer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .home-feature-section { padding:42px 5vw 32px !important; } .home-astrologer-grid { grid-template-columns:1fr; } .home-astrologer-photo { height:210px; } #home-books-section, #home-books-section + section { padding:38px 5vw !important; } }
+
+/* Engaging feature discovery section below the Gau Mata banner */
+.home-explore{max-width:1180px;margin:0 auto;padding:76px 24px 66px}
+.home-explore-heading{text-align:center;margin:0 auto 30px;max-width:650px}
+.home-kicker{display:inline-flex;align-items:center;gap:7px;color:var(--gold-d);font-size:11px;font-weight:700;letter-spacing:1.8px}
+.home-explore-heading h2{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:12px 0 9px;color:var(--ind)}
+.home-explore-heading p{margin:0;color:var(--muted);font-size:15px}
+.home-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.home-feature-card{position:relative;display:flex;flex-direction:column;min-height:220px;padding:23px 21px 19px;border:1px solid var(--line);border-radius:17px;background:#fff;text-decoration:none;color:inherit;box-shadow:0 8px 26px #3e25200a;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.home-feature-card:hover{transform:translateY(-5px);box-shadow:0 15px 32px #3e252016;border-color:#d7bd93}
+.home-feature-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:19px}
+.home-feature-card.saffron .home-feature-icon{background:#fbf1df;color:#9a6b25}.home-feature-card.rose .home-feature-icon{background:#f8e9e9;color:#8d3948}.home-feature-card.lavender .home-feature-icon{background:#f0ebf8;color:#69518c}.home-feature-card.sage .home-feature-icon{background:#eaf2e9;color:#557653}
+.home-feature-title{font:600 21px/1.2 var(--display,Georgia,serif);color:var(--ind);margin-bottom:8px}
+.home-feature-text{font-size:13px;line-height:1.65;color:var(--muted)}
+.home-feature-link{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:17px;color:var(--ind);font-size:12px;font-weight:700}
+.home-trust-strip{display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:center;gap:20px;margin-top:25px;padding:22px 25px;border:1px solid #eadfce;border-radius:15px;background:linear-gradient(110deg,#fbf6ec,#fffdfa)}
+.home-trust-strip div{display:grid;gap:5px}.home-trust-strip strong{font-size:13px;color:var(--ind)}.home-trust-strip span{font-size:11px;color:var(--muted)}.home-trust-icon{color:#c49a52;opacity:.8}
+@media(max-width:900px){.home-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-trust-strip{grid-template-columns:1fr 1fr}.home-trust-icon{display:none}}
+@media(max-width:520px){.home-explore{padding:52px 17px}.home-feature-grid{gap:10px}.home-feature-card{padding:17px;min-height:215px}.home-feature-title{font-size:18px}.home-feature-text{font-size:12px}.home-trust-strip{grid-template-columns:1fr;gap:14px;padding:19px}}
+
+/* Additional member tools in the Explore section */
+.home-feature-card.blue .home-feature-icon{background:#eaf0f8;color:#536e91}
+.home-feature-card.peach .home-feature-icon{background:#f9eee5;color:#a66d48}
+.home-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.home-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.home-feature-grid{grid-template-columns:1fr}}

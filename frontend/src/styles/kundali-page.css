@@ -1,0 +1,225 @@
+/* ==========================================
+   KUNDALI PAGE  (3-step form, result, small calendar)
+   ========================================== */
+
+/* White card with the 3-step form */
+.kundali-form {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 26px;
+  max-width: 560px;
+}
+
+/* 3 small bars showing the current step */
+.step-progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.step-progress i {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.step-progress i.is-active {
+  background: var(--gold);
+}
+
+/* Result area (hidden until a kundali is generated) */
+.kundali-result {
+  display: none;
+  margin-top: 22px;
+  max-width: 560px;
+}
+
+.kundali-result.is-active {
+  display: block;
+}
+
+.kundali-result .result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+/* Free short summary */
+.result-summary {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 22px;
+}
+
+.result-summary dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 18px;
+  margin: 8px 0 0;
+}
+
+.result-summary dt {
+  color: var(--muted);
+}
+
+.result-summary dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Box for the paid full details */
+.result-locked {
+  margin-top: 14px;
+  border: 1px dashed var(--gold-d);
+  border-radius: 16px;
+  padding: 18px 22px;
+  background: var(--warm);
+}
+
+/* Full details (shown after unlocking) */
+.result-details {
+  display: none;
+  margin-top: 14px;
+}
+
+.result-details.is-active {
+  display: block;
+}
+
+.result-details div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 18px;
+  margin-bottom: 10px;
+}
+
+.result-details b {
+  color: var(--ind);
+}
+
+.result-details span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Form on the left, small calendar on the right */
+.kundali-layout {
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Small calendar next to the form */
+.mini-calendar {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(140, 28, 19, 0.08);
+}
+
+.mini-calendar h3 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.mini-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  font-size: 14px;
+}
+
+.mini-calendar-grid b {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 12px;
+  padding: 4px 0;
+}
+
+.mini-calendar-grid span {
+  padding: 5px 0;
+  border-radius: 8px;
+}
+
+.mini-calendar-grid .is-saturday {
+  color: #d62d20;
+}
+
+.mini-calendar-grid .is-today {
+  background: var(--ind);
+  color: #fff;
+  font-weight: 600;
+}
+
+.mini-calendar small {
+  display: block;
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+#kundali-page {
+  padding-top: 110px;
+}
+
+
+/* Place of birth box with suggestions (components/common/PlaceInput.tsx) */
+.place-input {
+  position: relative;
+}
+
+.place-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 22px);
+  z-index: 20;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(90, 40, 10, 0.16);
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.place-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.place-list li.is-active {
+  background: #fff1dc;
+}
+
+.place-list .place-name {
+  font-weight: 600;
+}
+
+.place-list .place-country {
+  opacity: 0.65;
+  font-size: 0.9em;
+}
+
+.place-hint {
+  font-size: 0.85em;
+  opacity: 0.65;
+  margin-top: 6px;
+}
